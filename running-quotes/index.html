@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lauf-Motivation 🏃</title>
+  <style>
+    :root {
+      --bg1: #1e3c72;
+      --bg2: #2a5298;
+      --accent: #ffd166;
+      --text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .emoji { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+    #quote {
+      font-size: 1.6rem;
+      line-height: 1.4;
+      font-weight: 600;
+      min-height: 5.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .counter {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      opacity: 0.6;
+      letter-spacing: 0.05em;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e3c72;
+      background: var(--accent);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(255, 209, 102, 0.35);
+    }
+
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(255, 209, 102, 0.45); }
+    button:active { transform: translateY(0) scale(0.97); }
+
+    footer { margin-top: 2rem; font-size: 0.8rem; opacity: 0.5; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="emoji">🏃‍♀️💨</span>
+    <p id="quote">Bereit? Klick auf den Button!</p>
+    <p class="counter" id="counter"></p>
+    <button id="nextBtn" type="button">Nächster Spruch →</button>
+    <footer>Deine tägliche Portion Lauf-Motivation</footer>
+  </main>
+
+  <script>
+    const quotes = [
+      "Der erste Schritt ist der schwerste – und du hast ihn schon gemacht.",
+      "Laufen beginnt im Kopf, nicht in den Beinen.",
+      "Es ist egal, wie langsam du läufst – du überholst jeden, der auf dem Sofa sitzt.",
+      "Jeder Kilometer beginnt mit einem einzigen Schritt.",
+      "Schmerz ist vorübergehend, Stolz ist für immer.",
+      "Du bist stärker, als du denkst, und schneller, als du glaubst.",
+      "Kein Lauf war je der falsche.",
+      "Deine Beine werden nicht müde, dein Kopf gibt zuerst auf – ignoriere ihn.",
+      "Heute laufen, morgen stolz sein.",
+      "Die einzige schlechte Einheit ist die, die du nicht gemacht hast.",
+      "Lauf so weit, bis die schlechte Laune keinen Atem mehr hat.",
+      "Ziellinien sind nur der Anfang der nächsten Herausforderung.",
+      "Vertrau dem Training, vertrau dir selbst.",
+      "Ein Läufer gibt nicht auf – er passt nur sein Tempo an.",
+      "Steh auf, schnür die Schuhe, der Weg wartet nicht.",
+      "Schweiß ist nur Fett, das weint.",
+      "Du gegen dich von gestern – gewinne dieses Rennen.",
+      "Frische Luft, freier Kopf, ein Schritt nach dem anderen."
+    ];
+
+    const quoteEl = document.getElementById("quote");
+    const counterEl = document.getElementById("counter");
+    const btn = document.getElementById("nextBtn");
+    let lastIndex = -1;
+
+    function showRandomQuote() {
+      let index;
+      do {
+        index = Math.floor(Math.random() * quotes.length);
+      } while (index === lastIndex && quotes.length > 1);
+      lastIndex = index;
+
+      quoteEl.style.opacity = 0;
+      setTimeout(() => {
+        quoteEl.textContent = "„" + quotes[index] + "“";
+        counterEl.textContent = "Spruch " + (index + 1) + " von " + quotes.length;
+        quoteEl.style.opacity = 1;
+      }, 200);
+    }
+
+    btn.addEventListener("click", showRandomQuote);
+    showRandomQuote();
+  </script>
+</body>
+</html>
